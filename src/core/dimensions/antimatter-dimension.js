@@ -63,7 +63,7 @@ export function getDimensionFinalMultiplierUncached(tier) {
     return powAndCap(InfinityDimensions.ADMultiplier.log10() + DimBoost.multiplierToNDTier(tier).log10());
   }
 
-  let multiplier = 0;
+  let multiplier = 1e301;
 
   multiplier = applyNDMultipliers(multiplier, tier);
   multiplier = applyNDPowers(multiplier, tier);
