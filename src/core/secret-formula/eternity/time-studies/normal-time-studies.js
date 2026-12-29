@@ -42,7 +42,7 @@ export const normalTimeStudies = [
       const secondPart = tickspeed.pow(0.0003).times(0.05);
       return firstPart.plus(secondPart).reciprocate();
     },
-    cap: DC.E2500,
+    cap: DC.E100000,
     formatEffect: (value) => formatX(value, 2, 1),
   },
   {
@@ -118,7 +118,7 @@ export const normalTimeStudies = [
     requirement: [41, 42],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: () => `You gain ${formatX(1e15)} more Infinity Points`,
-    effect: 1e15,
+    effect: 1e50,
   },
   {
     id: 61,
@@ -126,7 +126,7 @@ export const normalTimeStudies = [
     requirement: [51],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: () => `You gain ${formatX(15)} more Eternity Points`,
-    effect: 15,
+    effect: 1e100,
   },
   {
     id: 62,
@@ -134,7 +134,7 @@ export const normalTimeStudies = [
     requirement: [42, () => Perk.bypassEC5Lock.isBought || EternityChallenge(5).completions > 0],
     reqType: TS_REQUIREMENT_TYPE.ALL,
     description: () => `You gain Replicanti ${formatInt(3)} times faster`,
-    effect: 3,
+    effect: 100,
   },
   {
     id: 71,
@@ -142,7 +142,7 @@ export const normalTimeStudies = [
     requirement: [61, () => Perk.studyECRequirement.isBought || !EternityChallenge(12).isUnlocked],
     reqType: TS_REQUIREMENT_TYPE.DIMENSION_PATH,
     description: "Dimensional Sacrifice affects all other Antimatter Dimensions with reduced effect",
-    effect: () => Sacrifice.totalBoost.pow(0.25).clampMin(1),
+    effect: () => Sacrifice.totalBoost.pow(10).clampMin(1),
     cap: DC.E210000,
     formatEffect: (value) => formatX(value, 2, 1),
   },
@@ -156,8 +156,8 @@ export const normalTimeStudies = [
     ],
     reqType: TS_REQUIREMENT_TYPE.DIMENSION_PATH,
     description: "Dimensional Sacrifice affects 4th Infinity Dimension with greatly reduced effect",
-    effect: () => Sacrifice.totalBoost.pow(0.04).clampMin(1),
-    cap: DC.E30000,
+    effect: () => Sacrifice.totalBoost.pow(10).clampMin(1),
+    cap: DC.E1000000,
     formatEffect: (value) => formatX(value, 2, 1),
   },
   {
@@ -166,8 +166,8 @@ export const normalTimeStudies = [
     requirement: [61, () => Perk.studyECRequirement.isBought || !EternityChallenge(11).isUnlocked],
     reqType: TS_REQUIREMENT_TYPE.DIMENSION_PATH,
     description: "Dimensional Sacrifice affects 3rd Time Dimension with greatly reduced effect",
-    effect: () => Sacrifice.totalBoost.pow(0.005).clampMin(1),
-    cap: DC.E1300,
+    effect: () => Sacrifice.totalBoost.pow(0.01).clampMin(1),
+    cap: DC.E10000,
     formatEffect: (value) => formatX(value, 2, 1),
   },
   {
@@ -185,7 +185,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: "Dimension Boosts affect Infinity Dimensions",
     effect: () => DC.D1_0000109.pow(Math.min(Math.pow(DimBoost.totalBoosts, 2), Number.MAX_VALUE)),
-    cap: DC.E1E7,
+    cap: DC.E1E15,
     formatEffect: (value) => formatX(value, 2, 1),
   },
   {
@@ -195,7 +195,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: "Dimension Boost multiplier based on tick upgrades gained from TDs",
     effect: () => DC.D1_0004.pow(player.totalTickGained),
-    cap: DC.E30,
+    cap: DC.E1000,
     formatEffect: (value) => formatX(value, 2, 1),
   },
   {
@@ -204,8 +204,8 @@ export const normalTimeStudies = [
     requirement: [81],
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: "Antimatter Dimension multiplier based on time spent in this Eternity",
-    effect: () => DC.E1.pow(Time.thisEternity.totalMinutes.min(20).mul(15)),
-    cap: DC.E300,
+    effect: () => DC.E1.pow(Time.thisEternity.totalMinutes.min(20).mul(1e100)),
+    cap: DC.E1000000,
     formatEffect: (value) => formatX(value, 2, 1),
   },
   {
@@ -348,7 +348,7 @@ export const normalTimeStudies = [
         ? `Replicanti Galaxies are ${formatPercents(0.5)} stronger`
         : `Replicanti are ${formatX(10)} slower until ${format(Number.MAX_VALUE, 2)}` +
           `, but Replicanti Galaxies are ${formatPercents(0.5)} stronger`,
-    effect: 0.5,
+    effect: 2,
   },
   {
     id: 141,
@@ -363,8 +363,8 @@ export const normalTimeStudies = [
         : "Multiplier to Infinity Points, which decays over this Infinity",
     effect: () =>
       Perk.studyActiveEP.isBought
-        ? DC.E45
-        : DC.E45.divide(thisInfinityMult(Time.thisInfinity.totalSeconds)).clampMin(1),
+        ? DC.E200
+        : DC.E200.divide(thisInfinityMult(Time.thisInfinity.totalSeconds)).clampMin(1),
     formatEffect: (value) => (Perk.studyActiveEP.isBought ? undefined : formatX(value, 2, 1)),
   },
   {
@@ -490,7 +490,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     description: "All Galaxies are stronger based on your Time Shards",
     effect: () => Math.pow(Currency.timeShards.value.clampMin(2).log2(), 0.005),
-    cap: 1.1,
+    cap: 2,
     formatEffect: (value) => `+${formatPercents(value - 1, 3)}`,
   },
   {
@@ -513,7 +513,7 @@ export const normalTimeStudies = [
       const secondPart = totalBoost.pow(1.05).clampMaxExponent(120000);
       return firstPart.times(secondPart);
     },
-    cap: DC.E164000,
+    cap: DC.E1E15,
     formatEffect: (value) => formatX(value, 2, 1),
   },
   {
@@ -569,7 +569,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [226],
     description: "You gain extra Replicanti Galaxies based on Replicanti amount",
-    effect: () => Math.floor(Replicanti.amount.exponent / 1000),
+    effect: () => Math.floor(Replicanti.amount.exponent / 100),
     formatEffect: (value) => `+${formatInt(value)} RG`,
   },
   {
@@ -636,7 +636,7 @@ export const normalTimeStudies = [
     reqType: TS_REQUIREMENT_TYPE.AT_LEAST_ONE,
     requiresST: [234],
     description: "Max Replicanti Galaxy upgrade is cheaper based on current Replicanti",
-    effect: () => Replicanti.amount.pow(0.3),
+    effect: () => Replicanti.amount.pow(8),
     formatEffect: (value) => `/ ${format(value, 1, 2)}`,
   },
   {
