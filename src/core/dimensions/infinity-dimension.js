@@ -48,10 +48,10 @@ class InfinityDimensionState extends DimensionState {
       DC.E30000,
       DC.E45000,
       DC.E54000,
-      DC.E60000,
+      DC.E55000,
     ];
     this._unlockRequirement = UNLOCK_REQUIREMENTS[tier];
-    const COST_MULTS = [null, 1e3, 1e6, 1e8, 1e10, 1e15, 1e20, 1e25, 1e30];
+    const COST_MULTS = [null, 1.0001, 1.01, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6];
     this._costMultiplier = COST_MULTS[tier];
     const POWER_MULTS = [null, 50, 30, 10, 5, 5, 5, 5, 5];
     this._powerMultiplier = POWER_MULTS[tier];
