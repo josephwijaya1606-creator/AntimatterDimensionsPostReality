@@ -91,7 +91,7 @@ export const infinityUpgrades = {
     id: "dimMult",
     cost: 1,
     description: () => `Increase the multiplier for buying ${formatInt(10)} Antimatter Dimensions`,
-    effect: () => 1.1,
+    effect: () => 10,
     formatEffect: () => `${formatX(2, 0, 1)} ➜ ${formatX(2.2, 0, 1)}`,
     charged: {
       description: () =>
@@ -131,7 +131,7 @@ export const infinityUpgrades = {
     cost: 5,
     checkRequirement: () => InfinityUpgrade.thisInfinityTimeMult.isBought,
     description: "Multiplier to 1st Antimatter Dimension based on unspent Infinity Points",
-    effect: () => Currency.infinityPoints.value.dividedBy(2).pow(1.5).plus(1),
+    effect: () => Currency.infinityPoints.value.dividedBy(2).pow(40).plus(1),
     formatEffect: (value) => formatX(value, 2, 2),
     charged: {
       description: "Multiplier to 1st Antimatter Dimension based on unspent Infinity Points, powered by Teresa level",
