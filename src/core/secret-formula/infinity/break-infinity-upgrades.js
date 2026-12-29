@@ -46,7 +46,7 @@ export const breakInfinityUpgrades = {
     id: "postGalaxy",
     cost: 5e11,
     description: () => `All Galaxies are ${formatPercents(0.5)} stronger`,
-    effect: 1.5,
+    effect: 7.5,
   },
   infinitiedMult: {
     id: "infinitiedMult",
